@@ -1,0 +1,12 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:name=".AtlasApplication" android:label="DependencyAtlas" android:theme="@style/Theme.Atlas" android:allowBackup="false" android:supportsRtl="true">
+        <activity android:name=".LaunchActivity" android:exported="true" android:theme="@style/Theme.Atlas">
+            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+            <meta-data android:name="pico.spatial.windowcontainer.id" android:value="DependencyAtlasMain"/>
+            <meta-data android:name="pico.spatial.windowcontainer.style" android:value="1"/>
+            <meta-data android:name="pico.spatial.windowcontainer.defaultsize" android:value="1280x900"/>
+            <meta-data android:name="pico.spatial.windowcontainer.defaultsize.unit" android:value="dp"/>
+            <meta-data android:name="pico.spatial.windowcontainer.materialbackground" android:value="1"/>
+        </activity>
+    </application>
+</manifest>
