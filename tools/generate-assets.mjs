@@ -4,7 +4,7 @@ const dir=fileURLToPath(new URL('../app/src/main/assets/',import.meta.url));awai
 const ids=['spec','schema','model','ui','integration','test'];
 const points=[[-.7,.25,0],[-.35,.5,0],[0,.5,-.12],[-.2,0,.2],[.35,.25,0],[.7,.25,0]];
 const edges=[[0,1],[1,2],[0,3],[2,4],[3,4],[4,5]];
-const critical=new Set([0,1,2,4,5]);
+let critical=new Set([0,1,2,4,5]);
 const cube=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]];
 const triangles=[0,2,1,0,3,2,4,5,6,4,6,7,0,1,5,0,5,4,3,7,6,3,6,2,0,4,7,0,7,3,1,2,6,1,6,5];
 function make(selected,onlyCritical){
@@ -29,4 +29,6 @@ function make(selected,onlyCritical){
  const file=Buffer.alloc(12+8+padded.length+8+binary.length);file.writeUInt32LE(0x46546c67,0);file.writeUInt32LE(2,4);file.writeUInt32LE(file.length,8);file.writeUInt32LE(padded.length,12);file.writeUInt32LE(0x4e4f534a,16);padded.copy(file,20);const start=20+padded.length;file.writeUInt32LE(binary.length,start);file.writeUInt32LE(0x004e4942,start+4);binary.copy(file,start+8);return file;
 }
 for(const id of ids)await writeFile(dir+`node-${id}.glb`,make(id,false));await writeFile(dir+'critical.glb',make(null,true));
-console.log('Generated seven original GLB graph variants. No external assets.');
+critical=new Set([0,3,4,5]);await writeFile(dir+'critical-ui.glb',make(null,true));
+critical=new Set([0,1,2,3,4,5]);await writeFile(dir+'critical-all.glb',make(null,true));
+console.log('Generated nine original GLB graph variants. No external assets.');

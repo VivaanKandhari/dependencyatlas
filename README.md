@@ -29,3 +29,9 @@ References:
 ## Pending device acceptance
 
 Build/sync with actual dependencies; install intended package; launch and observe crash logs; verify all six native selections update details and gold highlight; switch critical-path view and back; verify depth/readability, resizing and model loading error; keep running60seconds after scene readiness; record real walkthrough. Do not claim emulator compatibility or publish an APK until these checks pass.
+
+## Graph analysis and perturbation extension
+
+General Kotlin input graphs now receive Tarjan SCC feedback diagnostics, earliest/latest starts, total slack and makespan. Duration buttons vary each selected task by5minutes within5-120 and recompute the bottleneck. Nine GLB variants include critical model/UI branches and their union. The feedback-edge toggle adds test-to-spec for SCC diagnostics, explicitly noting the injected edge is not drawn in the baseline model. Reset restores the example. Source features remain unbuilt and visually unverified.
+
+Current checks: node --test tools/*.test.mjs passes16asset/data/oracle tests. Independent exhaustive path enumeration checks24UI-duration increments and matching critical-color variants.13KotlinJUnit cases are prepared but UNRUN. JS tests do not execute Kotlin. Added native controls need emulator readability/overflow checks.
